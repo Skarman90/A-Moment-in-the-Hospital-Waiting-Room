@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Moment in the Waiting Room</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Georgia', serif;
+            background: linear-gradient(180deg, #f0f8ff 0%, #e0f0f8 100%);
+            min-height: 100vh;
+        }
+
+        /* Header */
+        header {
+            background: linear-gradient(135deg, #87ceeb 0%, #6bb3d9 100%);
+            padding: 20px;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(135, 206, 235, 0.3);
+        }
+
+        header h1 {
+            color: #2c5f7c;
+            font-size: 2rem;
+            font-weight: normal;
+        }
+
+        /* Main Layout */
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 40px 20px;
+            display: flex;
+            gap: 40px;
+        }
+
+        /* Girl Illustration */
+        .illustration {
+            flex: 0 0 300px;
+        }
+
+        .scene {
+            position: relative;
+            width: 300px;
+            height: 400px;
+            background: linear-gradient(180deg, #87ceeb 0%, #b0e0e6 60%, #f5e6d3 100%);
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        /* Window */
+        .window {
+            position: absolute;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 180px;
+            height: 120px;
+            background: linear-gradient(180deg, #87ceeb 0%, #b0e0e6 100%);
+            border: 10px solid #8b7355;
+            border-radius: 5px 5px 0 0;
+        }
+
+        .window::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 0;
+            right: 0;
+            height: 6px;
+            background: #8b7355;
+        }
+
+        .window::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            left: 50%;
+            width: 6px;
+            transform: translateX(-50%);
+            background: #8b7355;
+        }
+
+        /* Cloud */
+        .cloud {
+            position: absolute;
+            background: white;
+            border-radius: 20px;
+            opacity: 0.8;
+        }
+        .cloud-1 { width: 40px; height: 20px; top: 40px; left: 50px; }
+
+        /* Chair */
+        .chair {
+            position: absolute;
+            bottom: 40px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 140px;
+            height: 180px;
+        }
+
+        .chair-back {
+            position: absolute;
+            top: 0;
+            left: 15px;
+            width: 110px;
+            height: 80px;
+            background: linear-gradient(135deg, #8b6914 0%, #a67c52 100%);
+            border-radius: 10px 10px 0 0;
+        }
+
+        .chair-seat {
+            position: absolute;
+            top: 75px;
+            left: 5px;
+            width: 130px;
+            height: 30px;
+            background: linear-gradient(135deg, #a67c52 0%, #8b6914 100%);
+            border-radius: 5px;
+        }
+
+        .chair-leg {
+            position: absolute;
+            bottom: 0;
+            width: 12px;
+            height: 30px;
+            background: #6b5344;
+        }
+        .chair-leg.left { left: 20px; }
+        .chair-leg.right { right: 20px; }
+
+        /* Girl in Sky Blue Dress */
+        .girl {
+            position: absolute;
+            bottom: 70px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .girl-dress {
+            width: 80px;
+            height: 100px;
+            background: linear-gradient(180deg, #87ceeb 0%, #6bb3d9 100%);
+            border-radius: 15px 15px 8px 8px;
+            position: relative;
+            margin: 0 auto;
+        }
+
+        .dress-collar {
+            position: absolute;
+            top: -6px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 25px;
+            height: 12px;
+            border: 2px solid #5a9eb8;
+            border-bottom: none;
+            border-radius: 50% 50% 0 0;
+        }
+
+        .girl-head {
+            position: absolute;
+            top: -50px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 45px;
+            height: 52px;
+            background: #f5d0c5;
+            border-radius: 50% 50% 45% 45%;
+        }
+
+        .girl-hair {
+            position: absolute;
+            top: -58px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 55px;
+            height: 40px;
+            background: #3d2314;
+            border-radius: 50% 50% 30% 30%;
+        }
+
+        .girl-hair::before {
+            content: '';
+            position: absolute;
+            bottom: -12px;
+            left: -3px;
+            width: 60px;
+            height: 25px;
+            background: #3d2314;
+            border-radius: 0 0 25px 25px;
+        }
+
+        .girl-eyes {
+            position: absolute;
+            top: 18px;
+            left: 50 translateX(-50%);
+            display: flex;
+            gap: 12px;
+        }
+
+%;
+            transform:        .eye {
+            width: 5px;
+            height: 7px;
+            background: #2c1810;
+            border-radius: 50%;
+        }
+
+        .girl-lips {
+            position: absolute;
+            top: 34px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 8px;
+            height: 4px;
+            background: #d4847a;
+            border-radius: 0 0 50% 50%;
+        }
+
+        /* Arms */
+        .girl-arm {
+            position: absolute;
+            width: 10px;
+            height: 40px;
+            background: #f5d0c5;
+            border-radius: 8px;
+            top: 12px;
+        }
+        .arm-left { left: -8px; transform: rotate(20deg); }
+        .arm-right { right: -8px; transform: rotate(-20deg); }
+
+        /* Book */
+        .book {
+            position: absolute;
+            bottom: 85px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 40px;
+            height: 30px;
+            background: #654321;
+            border-radius: 2px;
+        }
+
+        .book::before {
+            content: '';
+            position: absolute;
+            left: 6px;
+            top: 2px;
+            width: 2px;
+            height: 26px;
+            background: #f4e4c1;
+        }
+
+        /* Legs */
+        .girl-legs {
+            position: absolute;
+            bottom: -20px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 6px;
+        }
+
+        .leg {
+            width: 12px;
+            height: 25px;
+            background: #f5d0c5;
+            border-radius: 4px;
+        }
+
+        /* Story Section */
+        .story-section {
+            flex: 1;
+        }
+
+        .story-book {
+            background: #fffef8;
+            padding: 35px 40px;
+            border-radius: 8px;
+            box-shadow: 0 10px 35px rgba(0,0,0,0.08);
+            border: 2px solid #d4a574;
+        }
+
+        .story-title {
+            color: #5c4033;
+            font-size: 1.6rem;
+            text-align: center;
+            margin-bottom: 25px;
+            border-bottom: 2px solid #d4a574;
+            padding-bottom: 15px;
+        }
+
+        .story-text {
+            color: #333;
+            font-size: 1.05rem;
+            line-height: 1.9;
+            text-align: justify;
+        }
+
+        .story-text p {
+            margin-bottom: 18px;
+        }
+
+        .story-text::first-letter {
+            font-size: 3rem;
+            float: left;
+            margin-right: 8px;
+            margin-top: 3px;
+            color: #8b4513;
+            font-weight: bold;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 20px;
+            color: #7a9eb8;
+        }
+
+        /* Responsive */
+        @media (max-width: 800px) {
+            .container {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .illustration {
+                flex: none;
+            }
+            
+            .story-book {
+                padding: 25px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>A Moment in the Waiting Room</h1>
+    </header>
+
+    <div class="container">
+        <!-- Girl in Chair Illustration -->
+        <div class="illustration">
+            <div class="scene">
+                <div class="window">
+                    <div class="cloud cloud-1"></div>
+                </div>
+                
+                <div class="chair">
+                    <div class="chair-back"></div>
+                    <div class="chair-seat"></div>
+                    <div class="chair-leg left"></div>
+                    <div class="chair-leg right"></div>
+                </div>
+
+                <div class="girl">
+                    <div class="girl-hair"></div>
+                    <div class="girl-head">
+                        <div class="girl-eyes">
+                            <div class="eye"></div>
+                            <div class="eye"></div>
+                        </div>
+                        <div class="girl-lips"></div>
+                    </div>
+                    <div class="girl-dress">
+                        <div class="dress-collar"></div>
+                        <div class="girl-arm arm-left"></div>
+                        <div class="girl-arm arm-right"></div>
+                    </div>
+                    <div class="girl-legs">
+                        <div class="leg"></div>
+                        <div class="leg"></div>
+                    </div>
+                </div>
+                
+                <div class="book"></div>
+            </div>
+        </div>
+
+        <!-- Story -->
+        <div class="story-section">
+            <div class="story-book">
+                <h2 class="story-title">A Moment in the Waiting Room</h2>
+                
+                <div class="story-text">
+                    <p>The hospital waiting room was a blur of fluorescent lights and the muffled sound of distant paging. I was sitting there, trapped in the slow crawl of time, when the heavy glass doors hissed open.</p>
+
+                    <p>That's when I saw her.</p>
+
+                    <p>She didn't just walk in; she seemed to bring a different energy into the sterile room. I've seen many people in my life, but she was different. Her dressing sense was effortless—elegant but practical—and her hairstyle framed a face that looked like it belonged in a painting rather than a waiting room.</p>
+
+                    <p>Everything about her felt "perfect," a sharp contrast to the cold, grey chairs around us.</p>
+
+                    <p>She took the seat directly in front of me. After a moment, she reached into her bag and pulled out a book. It was thick, with a well-worn spine, and as she began to read, the rest of the world seemed to disappear for her.</p>
+
+                    <p>I watched her eyes move across the pages, fascinated by her focus. I wondered what world she was lost in—was it a romance, a mystery, or something deeper?</p>
+
+                    <p>I wanted to say something. Anything. I practiced the words in my head: "Excuse me, I couldn't help but notice..." but the words died in my throat. Every time I thought about standing up, my palms went cold and my chest felt tight. I was a prisoner of my own nerves.</p>
+
+                    <p>In a moment of desperation, I took a picture—a small, digital anchor to make sure I didn't dream the whole thing. I didn't want to be "that guy," but I was terrified that if she walked out those doors, I would forget the exact shade of her eyes or the way she looked in that light. It was my only way to keep the moment alive.</p>
+
+                    <p>From 10:00 AM to 2:00 PM, I was a passenger in her story. I was too nervous to even clear my throat, fearing I would break the peace she had created. My heart hammered against my ribs every time she shifted in her seat.</p>
+
+                    <p>Then, her name was called, or perhaps she was finished. She tucked the book back into her bag, smoothed her clothes, and walked toward the exit. I watched her silhouette disappear through the sliding doors, leaving me behind in a room that suddenly felt twice as empty.</p>
+
+                    <p>Now, the boredom has returned, but it's heavier now, mixed with a deep, lingering sadness. I find myself looking at that photo, praying to Allah for just one more chance. Not to watch from afar this time, but to finally ask: "What was the name of that book you were reading?"</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>Thank you for reading</p>
+    </footer>
+</body>
+</html>
